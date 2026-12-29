@@ -166,7 +166,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;col
 .about-grid{display:grid;grid-template-columns:.88fr 1.12fr;align-items:center;gap:90px}
 .about-visual {
     width: 100%;
-    max-width: 440px;
+    max-width: 400px;
     height: 445px;
     margin-inline: auto;
     position: relative;
