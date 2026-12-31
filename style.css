@@ -1,4 +1,4 @@
-/* BENISH JAVED — PERSONAL PORTFOLIO */
+/* BENISH JAVED â€” PERSONAL PORTFOLIO */
 :root{--bg:#111014;--bg-soft:#17151c;--card:#1b1921;--card-2:#201d28;--text:#f5f2f8;--muted:#aaa4b2;--muted-2:#77717f;--purple:#a78bfa;--purple-2:#7c3aed;--pink:#d8a5ff;--line:rgba(255,255,255,.09);--font:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif;--container:1160px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -259,3 +259,700 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;col
 }
 @media(max-width:430px){.services-grid{grid-template-columns:1fr}.wp-module-grid{grid-template-columns:1fr}.contact-inner h2{font-size:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+
+/* =========================================================
+   RESPONSIVE FIXES â€” MOBILE / TABLET
+   Keep this section at the VERY END of style.css
+   ========================================================= */
+
+/* Prevent children and decorative elements from forcing page width */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.container,
+.hero-grid,
+.about-grid,
+.faq-grid,
+.section-heading,
+.projects-grid,
+.services-grid,
+.process-grid {
+  min-width: 0;
+}
+
+.hero-grid > *,
+.about-grid > *,
+.faq-grid > *,
+.section-heading > *,
+.projects-grid > *,
+.services-grid > *,
+.process-grid > * {
+  min-width: 0;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .section {
+    padding-block: 88px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 76px 0 28px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 48px);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-art-wrap {
+    height: 390px;
+    min-width: 0;
+  }
+
+  .orbit-one {
+    width: min(440px, 115%);
+  }
+
+  .orbit-two {
+    width: min(370px, 100%);
+  }
+
+  .services-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    gap: 42px;
+  }
+
+  .faq-grid {
+    gap: 45px;
+  }
+
+  .project-wide .project-visual {
+    height: 380px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .nav {
+    height: 66px;
+  }
+
+  .nav-links {
+    top: 66px;
+    padding: 20px 18px 24px;
+    gap: 17px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .nav-contact {
+    padding: 10px 14px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 0;
+    padding: 58px 0 22px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .eyebrow,
+  .section-kicker {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero h1 {
+    max-width: 620px;
+    margin: 18px 0 16px;
+    font-size: clamp(34px, 9vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -1.6px;
+    overflow-wrap: normal;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 23px;
+  }
+
+  .button {
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 15px;
+    font-size: 12px;
+  }
+
+  .hero-proof {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 12px 17px;
+    margin-top: 27px;
+  }
+
+  .hero-proof strong {
+    font-size: 21px;
+  }
+
+  .hero-proof small {
+    font-size: 9px;
+  }
+
+  .hero-proof i {
+    height: 27px;
+  }
+
+  /* Hero illustration: remove oversized orbit overflow */
+  .hero-art-wrap {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 8px auto 0;
+    padding: 22px 0 30px;
+    overflow: hidden;
+  }
+
+  .art-glow {
+    width: 75%;
+    height: 75%;
+    filter: blur(65px);
+  }
+
+  .orbit-one {
+    width: 115%;
+    max-width: 440px;
+    height: 170px;
+  }
+
+  .orbit-two {
+    width: 95%;
+    max-width: 360px;
+    height: 220px;
+  }
+
+  .wp-studio-card {
+    width: min(100%, 450px);
+  }
+
+  .wp-studio-body {
+    padding: 15px;
+  }
+
+  .wp-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-module {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .wp-module b,
+  .wp-module span {
+    overflow-wrap: anywhere;
+  }
+
+  .wp-topbar strong {
+    min-width: 0;
+    font-size: 12px;
+  }
+
+  .window-top {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 9px;
+  }
+
+  .window-footer {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 8px;
+  }
+
+  .metric-row {
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .floating-chip {
+    display: none;
+  }
+
+  .art-caption {
+    bottom: 3px;
+    max-width: 100%;
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .hero-bottom {
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .scroll-line {
+    width: 42px;
+  }
+
+  /* Tools strip */
+  .trusted-inner {
+    min-height: 0;
+    padding: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px 19px;
+  }
+
+  .trusted-inner > span {
+    width: 100%;
+    text-align: center;
+  }
+
+  .trusted-inner div {
+    font-size: 11px;
+  }
+
+  /* Section headings */
+  .section-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2,
+  .about-copy h2,
+  .faq-intro h2 {
+    margin-top: 13px;
+    font-size: clamp(32px, 8vw, 40px);
+    line-height: 1.14;
+    letter-spacing: -1.5px;
+    overflow-wrap: normal;
+  }
+
+  .section-heading > p {
+    max-width: 100%;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  /* Services and process */
+  .services-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .service-card {
+    min-height: 0;
+    padding: 20px 16px;
+  }
+
+  .service-card h3 {
+    margin: 20px 0 9px;
+    font-size: 16px;
+  }
+
+  .service-card p {
+    min-height: 0;
+    font-size: 12px;
+  }
+
+  .text-link {
+    gap: 7px;
+    margin-top: 16px;
+    font-size: 11px;
+  }
+
+  .process-step {
+    min-height: 0;
+    padding: 19px 16px;
+  }
+
+  .process-symbol {
+    margin: 7px 0 19px;
+  }
+
+  .process-step h3 {
+    font-size: 16px;
+  }
+
+  /* Projects */
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .project-wide {
+    grid-column: auto;
+  }
+
+  .project-visual,
+  .project-wide .project-visual {
+    height: clamp(190px, 58vw, 270px);
+  }
+
+  .browser-bar {
+    padding-inline: 9px;
+  }
+
+  .browser-bar i {
+    max-width: 65%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-shot-wrap {
+    min-width: 0;
+  }
+
+  .hero-shot-wrap img {
+    object-fit: cover;
+  }
+
+  .hero-shot-fallback {
+    padding: 17px;
+  }
+
+  .mock-nav {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .mock-nav small {
+    text-align: right;
+    font-size: 7px;
+  }
+
+  .mock-hero b {
+    font-size: clamp(25px, 7vw, 38px);
+  }
+
+  .project-meta {
+    padding-top: 13px;
+    gap: 12px;
+  }
+
+  .project-meta h3 {
+    font-size: 17px;
+  }
+
+  .project-category {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .work-note {
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .about-visual {
+    width: min(100%, 360px);
+    height: auto;
+    min-height: 340px;
+    padding: 18px;
+  }
+
+  .portrait-frame {
+    width: min(100%, 290px);
+  }
+
+  .about-sticker {
+    right: 12px;
+    top: 16px;
+    padding: 9px 10px;
+    font-size: 8px;
+  }
+
+  .about-copy h2 {
+    margin-bottom: 16px;
+  }
+
+  .about-copy > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .skill-list {
+    gap: 7px;
+    margin-top: 20px;
+  }
+
+  .skill-list span {
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  /* FAQ */
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .faq-intro h2 {
+    margin-bottom: 14px;
+  }
+
+  .faq-intro > p {
+    max-width: 100%;
+  }
+
+  .faq-item {
+    padding: 17px 0;
+  }
+
+  .faq-item summary {
+    gap: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .faq-item summary span {
+    flex: 0 0 auto;
+  }
+
+  .faq-item p {
+    padding: 10px 20px 0 0;
+    font-size: 12px;
+  }
+
+  /* Contact and footer */
+  .contact-section {
+    padding: 58px 0;
+  }
+
+  .contact-inner {
+    padding: 42px 17px;
+  }
+
+  .contact-inner h2 {
+    margin: 15px 0;
+    font-size: clamp(34px, 8.5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+  }
+
+  .contact-inner > p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .contact-button {
+    max-width: 100%;
+  }
+
+  .contact-email {
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+
+  .footer-inner {
+    min-height: 0;
+    padding: 22px 0;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .footer-inner p {
+    order: 3;
+    width: 100%;
+  }
+
+  .footer-inner > div {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 9px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 430px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9.2vw, 38px);
+    letter-spacing: -1.3px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .hero-proof {
+    gap: 10px 12px;
+  }
+
+  .hero-proof strong {
+    font-size: 19px;
+  }
+
+  .hero-proof small {
+    font-size: 8px;
+  }
+
+  .wp-module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-studio-body {
+    padding: 12px;
+  }
+
+  .wp-module {
+    padding: 9px 11px;
+  }
+
+  .wp-module span {
+    font-size: 9px;
+  }
+
+  .wp-topbar {
+    gap: 7px;
+  }
+
+  .wp-topbar strong {
+    font-size: 11px;
+  }
+
+  .wp-pill {
+    padding: 3px 6px;
+    font-size: 8px;
+  }
+
+  .window-top > span:nth-child(2) {
+    font-size: 8px;
+  }
+
+  .window-footer {
+    font-size: 7px;
+  }
+
+  .metric-row {
+    grid-template-columns: minmax(0, 105px) minmax(0, 1fr);
+  }
+
+  .services-grid,
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-card {
+    padding: 21px 18px;
+  }
+
+  .project-visual,
+  .project-wide .project-visual {
+    height: 210px;
+  }
+
+  .about-visual {
+    min-height: 300px;
+  }
+
+  .contact-inner {
+    padding-inline: 13px;
+  }
+
+  .contact-inner h2 {
+    font-size: 34px;
+  }
+}
+
+/* Avoid large empty reveal gaps if JavaScript animations are unavailable */
+@media (max-width: 760px) {
+  .reveal {
+    transform: translateY(12px);
+  }
+
+  .reveal.visible {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
